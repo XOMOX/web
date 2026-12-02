@@ -73,6 +73,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 }
 .nav a:hover, .lang a:hover { border-bottom-color: var(--line); }
 .nav a[aria-current="page"] { border-bottom-color: var(--red); }
+.nav a.nav-cta { color: var(--red); font-weight: 600; }
 .lang a { color: var(--muted); font-size: 0.9375rem; }
 
 /* Inhalt */

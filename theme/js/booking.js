@@ -45,6 +45,22 @@
         return code.trim().slice(0, 64);
     }
 
+    // ---------- Nachricht aus dem Vorab-Check (US #304) ----------
+    // check.js legt die Kurzfassung der Antworten (< 2000 Zeichen) mit Zeitstempel vor dem Wechsel hierher in
+    // sessionStorage ab; sie landet einmalig im Feld „Nachricht“ (Buchen und Anfragen) und wird sofort entfernt.
+    // Älter als 10 Minuten (z. B. liegengeblieben nach einem Klick in einen neuen Tab) wird sie verworfen.
+    (function () {
+        try {
+            var raw = window.sessionStorage.getItem('xomox-booking-message');
+            if (!raw) return;
+            window.sessionStorage.removeItem('xomox-booking-message');
+            var h = JSON.parse(raw);
+            if (!h || typeof h.m !== 'string' || !(Date.now() - h.t < 10 * 60 * 1000)) return;
+            $('bk-msg').value = h.m.slice(0, 2000);
+            $('bk-r-msg').value = h.m.slice(0, 2000);
+        } catch (e) { /* Speicher gesperrt oder unlesbar: ohne Vorbelegung */ }
+    }());
+
     // ---------- Datum in Zürcher Zeit ----------
     var ymd = new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
     function today() {

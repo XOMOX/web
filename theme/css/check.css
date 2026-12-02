@@ -1,0 +1,64 @@
+/* Vorab-Check (US #304) – nur auf vorab-check.html / en/pre-check.html. Tippflächen ≥ 44 px, Fokus sichtbar. */
+.ck-page { padding-bottom: 2rem; }
+.ck { max-width: 46rem; }
+.ck-note { background: var(--soft); border-left: 3px solid var(--red); padding: 0.75rem 1rem; }
+.ck-skip { display: inline-block; padding: 0.6rem 0; }
+.ck-progress-text { color: var(--muted); margin: 1.5rem 0 0.4rem; font-size: 0.9375rem; }
+.ck-progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.ck-progress span { display: block; height: 100%; background: var(--red); }
+.ck-step h2, .ck-result h2 { margin-top: 1.25rem; }
+.ck h2:focus { outline: none; }
+.ck-q { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+.ck-q-label { display: block; font-weight: 600; margin-bottom: 0.5rem; padding: 0; }
+.ck-options { display: grid; gap: 0.5rem; }
+.ck-option label {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line); border-radius: 6px; cursor: pointer; background: #fff;
+}
+.ck-option label:hover { border-color: var(--muted); }
+.ck-option input[type="radio"], .ck-option input[type="checkbox"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--red); margin: 0; }
+.ck-option label:has(input:checked) { border-color: var(--red); background: var(--soft); }
+.ck-extra, .ck textarea {
+    display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 0.6rem 0.75rem;
+    border: 1px solid var(--muted); border-radius: 6px; min-height: 44px;
+}
+.ck-extra { margin-top: 0.4rem; }
+.ck-extra[hidden] { display: none; }
+.ck :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.ck-nav, .ck-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1.5rem 0; }
+.ck-btn {
+    font: inherit; min-height: 44px; padding: 0.6rem 1.1rem; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--red); background: #fff; color: var(--red); text-decoration: none;
+    display: inline-flex; align-items: center;
+}
+.ck-btn:disabled { opacity: 0.45; cursor: default; }
+.ck-primary { background: var(--red); color: #fff; }
+.ck-primary:hover { background: #7a030a; }
+.ck-link { border-color: transparent; text-decoration: underline; padding-left: 0.25rem; padding-right: 0.25rem; }
+.ck-clear { margin-top: 0.5rem; color: var(--muted); }
+.ck-reset { margin-top: 0.25rem; color: var(--muted); font-size: 0.9375rem; }
+.ck-reset[hidden] { display: none; }
+.ck-actions .button { margin: 0; }
+.ck-tier { border: 2px solid var(--red); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
+.ck-tier p { margin: 0.25rem 0; }
+.ck-tier-label { color: var(--muted); font-size: 0.9375rem; }
+.ck-tier-name { font-size: 1.5rem; font-weight: 600; }
+.ck-tier-price { font-weight: 600; }
+.ck-unsure { font-style: italic; }
+.ck-muted { color: var(--muted); font-size: 0.9375rem; }
+.ck-lights { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.ck-light { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ck-light p { margin: 0.15rem 0 0; }
+.ck-dot { width: 1rem; height: 1rem; border-radius: 50%; flex: none; margin-top: 0.3rem; border: 2px solid transparent; }
+.ck-green .ck-dot { background: #1e7d34; }
+.ck-yellow .ck-dot { background: #d4a000; }
+.ck-red .ck-dot { background: #c62828; }
+.ck-open .ck-dot { background: #fff; border-color: var(--muted); }
+.ck-color { color: var(--muted); }
+.ck-checklist li { margin: 0.25rem 0; }
+.ck-answers { margin: 1.5rem 0; }
+.ck-answers summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.ck-answers dt { font-weight: 600; margin-top: 0.6rem; }
+.ck-answers dd { margin: 0; overflow-wrap: anywhere; }
+.ck-status:empty, .ck-cleared:empty { margin: 0; }  /* bleibt im DOM: Live-Region */
+.ck-status, .ck-cleared { color: var(--muted); }

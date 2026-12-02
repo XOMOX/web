@@ -20,7 +20,6 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/img/xomox_icon.png">
     <link rel="icon" type="image/svg+xml" href="./assets/img/xomox_icon.svg">
     <link rel="stylesheet" href="./theme/css/site.css">
-    <style>.nav a.nav-cta { color: var(--red); font-weight: 600; }</style>
 </head>
 <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -29,10 +28,10 @@
             <a class="logo" href="./index.html"><img src="./assets/img/xomox_logo.svg" alt="XOMOX – Startseite" width="56" height="56"></a>
             <nav class="nav" aria-label="Hauptnavigation">
                 <ul>
-                    <li><a href="./agentic-engineering.html">Agentic Engineering</a></li>
+                    <li><a href="./loesungen.html">Lösungen</a></li>
                     <li><a href="./ueber-mich.html">Über mich</a></li>
                     <li><a href="./kontakt.html">Kontakt</a></li>
-                    <li><a class="nav-cta" href="./termin.html">Termin buchen</a></li>
+                    <li><a class="nav-cta" href="./erstgespraech.html">Erstgespräch</a></li>
                 </ul>
             </nav>
             <ul class="lang" aria-label="Sprache">
@@ -43,7 +42,7 @@
     <main id="inhalt">
         <article class="wrap prose">
             <h1>Datenschutzerklärung</h1>
-<p>Stand: 16.11.2026</p>
+<p>Stand: 02.12.2026</p>
 <h2>Verantwortliche Stelle</h2>
 <p>XOMOX GmbH<br>
 Am Schanzengraben 23<br>
@@ -65,7 +64,8 @@ Website).</p>
 Tracking und keine Reichweitenmessung</strong> und bindet <strong>keine Inhalte von Drittanbietern</strong> ein (keine
 externen Schriften, Skripte, Karten oder Videos). Alle Dateien (Texte, Stylesheets, Bilder, Skripte)
 werden direkt von xomox.swiss ausgeliefert. Einzige Ausnahme ist die Seite „Termin buchen“: Sie
-fragt freie Zeiten bei unserem Buchungsdienst ab und enthält ein Formular (siehe Ziffer 4).</p>
+fragt freie Zeiten bei unserem Buchungsdienst ab und enthält ein Formular (siehe Ziffer 4). Der Vorab-Check
+speichert seinen Zwischenstand nur lokal in Ihrem Browser (siehe Ziffer 4, Vorab-Check).</p>
 <h2>2. Hosting und Server-Logfiles</h2>
 <p>2.1. Die Website wird gehostet bei der Kreativ Media GmbH, Höschgasse 45, 8008 Zürich, Schweiz.
 Die Daten werden in der Schweiz bearbeitet.</p>
@@ -109,6 +109,15 @@ Teams-Termin gilt zusätzlich die Datenschutzerklärung von Microsoft. Rechtsgru
 Logfiles lit. f (sicherer und stabiler Betrieb). Wir löschen die Angaben, sobald sie für den Termin
 und eine daraus entstehende Zusammenarbeit nicht mehr nötig sind, sofern keine gesetzlichen
 Aufbewahrungspflichten entgegenstehen.</p>
+<h3 id="vorab-check">Vorab-Check</h3>
+<p>Der Vorab-Check (Selbsteinschätzung vor dem Erstgespräch) läuft vollständig in Ihrem Browser. Ihre Antworten
+werden dabei nicht an uns oder an Dritte übermittelt. Damit Sie den Check unterbrechen können, speichert Ihr
+Browser den Zwischenstand lokal (localStorage) auf Ihrem Gerät; mit „Antworten löschen“ entfernen Sie ihn
+jederzeit. Ihre Antworten erreichen uns nur, wenn Sie das selbst auslösen, etwa als E-Mail, die Sie aus
+Ihrem Mailprogramm verschicken (dann gilt der Abschnitt zur Kontaktaufnahme oben).</p>
+<p>Wählen Sie im Vorab-Check „Termin buchen“, übergibt Ihr Browser eine Kurzfassung Ihrer Antworten einmalig an
+die Seite „Termin buchen“ (sessionStorage), wo sie als Nachricht vorbelegt ist. Erst wenn Sie dort buchen oder
+anfragen, geht sie an uns; dann gelten die Angaben und Löschfristen zur Terminbuchung oben.</p>
 <h2>5. Weitergabe an Dritte</h2>
 <p>Wir geben Personendaten nur weiter, wenn dies zur Erfüllung eines Vertrags nötig ist, gesetzlich
 vorgeschrieben ist oder Sie eingewilligt haben. Dienstleister, die in unserem Auftrag Daten

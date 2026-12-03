@@ -1,0 +1,14 @@
+# xomox.swiss – Apache-Regeln (Hoster: Plesk, nginx vor Apache). Pelican kopiert diese Datei als
+# output/.htaccess (EXTRA_PATH_METADATA in pelicanconf.py).
+#
+# Seitenadressen ohne .html (US #307): /kontakt liefert intern kontakt.html, /en/contact liefert en/contact.html –
+# ohne sichtbare Weiterleitung. Greift nur, wenn es die angefragte Datei oder den Ordner nicht gibt,
+# es aber <Adresse>.html gibt; alles andere (Bilder, CSS, sitemap.xml …) bleibt unberührt. Nicht für Adressen mit
+# Schrägstrich am Ende (/kontakt/ bleibt 404); [END] lässt die Regel nur einmal greifen (sonst Schleife → 500).
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*[^/])$ $1.html [END]
+</IfModule>

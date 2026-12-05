@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://xomox.swiss/datenschutz.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/datenschutz.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/datenschutz.html"/>
+    <loc>https://xomox.swiss/datenschutz</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/datenschutz"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/privacy.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/datenschutz.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/datenschutz.html"/>
+    <loc>https://xomox.swiss/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/datenschutz"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/erstgespraech.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/erstgespraech.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/first-call.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/erstgespraech.html"/>
+    <loc>https://xomox.swiss/erstgespraech</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/erstgespraech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/first-call"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/erstgespraech"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/first-call.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/erstgespraech.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/first-call.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/erstgespraech.html"/>
+    <loc>https://xomox.swiss/en/first-call</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/erstgespraech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/first-call"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/erstgespraech"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/historie.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/historie.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/history.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/historie.html"/>
+    <loc>https://xomox.swiss/historie</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/historie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/history"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/historie"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/history.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/historie.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/history.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/historie.html"/>
+    <loc>https://xomox.swiss/en/history</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/historie"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/history"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/historie"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/impressum.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/impressum.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/imprint.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/impressum.html"/>
+    <loc>https://xomox.swiss/impressum</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/impressum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/impressum"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/imprint.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/impressum.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/imprint.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/impressum.html"/>
+    <loc>https://xomox.swiss/en/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/impressum"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/imprint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/impressum"/>
   </url>
   <url>
     <loc>https://xomox.swiss/</loc>
@@ -61,63 +61,63 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/kontakt.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/kontakt.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/kontakt.html"/>
+    <loc>https://xomox.swiss/kontakt</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/kontakt"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/kontakt.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/kontakt.html"/>
+    <loc>https://xomox.swiss/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/kontakt"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/loesungen.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen.html"/>
+    <loc>https://xomox.swiss/loesungen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/solutions.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen.html"/>
+    <loc>https://xomox.swiss/en/solutions</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/termin.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/termin.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/booking.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/termin.html"/>
+    <loc>https://xomox.swiss/termin</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/termin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/booking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/termin"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/booking.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/termin.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/booking.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/termin.html"/>
+    <loc>https://xomox.swiss/en/booking</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/termin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/booking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/termin"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/ueber-mich.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/ueber-mich.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/ueber-mich.html"/>
+    <loc>https://xomox.swiss/ueber-mich</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/ueber-mich"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/about.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/ueber-mich.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/about.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/ueber-mich.html"/>
+    <loc>https://xomox.swiss/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/ueber-mich"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/vorab-check.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/vorab-check.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/pre-check.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/vorab-check.html"/>
+    <loc>https://xomox.swiss/vorab-check</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/vorab-check"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/pre-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/vorab-check"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/pre-check.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/vorab-check.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/pre-check.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/vorab-check.html"/>
+    <loc>https://xomox.swiss/en/pre-check</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/vorab-check"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/pre-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/vorab-check"/>
   </url>
 </urlset>

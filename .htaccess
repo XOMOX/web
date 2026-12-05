@@ -1,12 +1,28 @@
 # xomox.swiss – Apache-Regeln (Hoster: Plesk, nginx vor Apache). Pelican kopiert diese Datei als
 # output/.htaccess (EXTRA_PATH_METADATA in pelicanconf.py).
 #
-# Seitenadressen ohne .html (US #307): /kontakt liefert intern kontakt.html, /en/contact liefert en/contact.html –
-# ohne sichtbare Weiterleitung. Greift nur, wenn es die angefragte Datei oder den Ordner nicht gibt,
-# es aber <Adresse>.html gibt; alles andere (Bilder, CSS, sitemap.xml …) bleibt unberührt. Nicht für Adressen mit
-# Schrägstrich am Ende (/kontakt/ bleibt 404); [END] lässt die Regel nur einmal greifen (sonst Schleife → 500).
+# Seitenadressen ohne .html (US #307): Die Links zeigen auf /kontakt, die Datei heisst kontakt.html.
+# Die 301-Regeln greifen nur bei der Anfrage des Browsers (THE_REQUEST), nicht bei der internen Umschreibung
+# weiter unten – sonst entstünde eine Schleife. Die Query bleibt erhalten, den #Anker behält der Browser.
+# Schnell abschalten nur die beiden 301-Blöcke (auskommentieren); ohne die letzte Regel führen alle Links ins Leere.
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Startseiten: /index.html und /index → /, /en/index.html und /en/index → /en/ – nur wenn es die index.html gibt
+RewriteCond %{THE_REQUEST} ^\S+\s/(?:[^?\s]*/)?index(?:\.html)?[?\s]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*/)?index(?:\.html)?$ /$1 [R=301,L]
+
+# Übrige Seiten: /kontakt.html → /kontakt, /en/contact.html → /en/contact – nur wenn es die Datei gibt
+# (/gibtsnicht.html bleibt 404). Bilder, CSS, JS, sitemap.xml und robots.txt sind nicht betroffen.
+RewriteCond %{THE_REQUEST} ^\S+\s/[^?\s]*\.html[?\s]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# /kontakt liefert intern kontakt.html, /en/contact liefert en/contact.html – ohne sichtbare Weiterleitung.
+# Greift nur, wenn es die angefragte Datei oder den Ordner nicht gibt, es aber <Adresse>.html gibt. Nicht für
+# Adressen mit Schrägstrich am Ende (/kontakt/ bleibt 404); [END] lässt die Regel nur einmal greifen.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f

@@ -1,6 +1,5 @@
 /* Terminbuchung (US #209, #216) – nur mit FEATURE_BOOKING im Build. Variablen und Grundstil aus site.css. */
 .bk-page { padding-bottom: 1rem; }
-.bk-intro { margin-left: 0; }
 .bk-panel {
     border: 1px solid var(--line);
     border-radius: 2px;

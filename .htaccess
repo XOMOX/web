@@ -28,3 +28,12 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*[^/])$ $1.html [END]
 </IfModule>
+
+# HTML-Seiten immer beim Server nachfragen (US #331): Ohne Cache-Header zeigten Browser nach einem Publish noch
+# tagelang die alte Seite. no-cache = vor jeder Anzeige per ETag prüfen (meist 304, kaum Last). Bilder und CSS sind
+# nicht betroffen; site.css hat dafür ?v=<Prüfsumme>. Fehlt mod_headers, greift der Block einfach nicht.
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

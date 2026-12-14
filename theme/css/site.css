@@ -122,9 +122,9 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
 .hero { background: var(--soft); border-bottom: 1px solid var(--line); }
 .hero .wrap { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .hero h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3rem); }
-/* Foto rechts neben dem Hero-Text (US #331): nur auf breiten Bildschirmen. Die Adresse kommt als
-   --hero-photo aus home.html und wird nur in der Media Query benutzt – schmale Bildschirme laden das Bild nicht.
-   Die linke Textkante bleibt. */
+/* Foto rechts neben dem Hero-Text (US #331): nur auf breiten Bildschirmen. Ein <img> mit loading="lazy" – Browser
+   laden es nicht, solange es ausgeblendet ist (schmale Bildschirme). Nicht als CSS-Variable mit url(): Chrome löst
+   die Adresse dann relativ zu site.css auf (404, nur graue Fläche). Die linke Textkante bleibt. */
 .hero-photo { display: none; }
 @media (min-width: 56rem) {
     .hero-inner { display: flex; align-items: center; gap: 3rem; }
@@ -132,8 +132,11 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
     .hero-photo {
         display: block;
         flex: 0 0 17rem;
+        width: 17rem;
+        height: auto;
         aspect-ratio: 4 / 5;
-        background: var(--line) var(--hero-photo) center / cover no-repeat;
+        object-fit: cover;
+        background: var(--line);
         border-radius: 2px;
     }
 }

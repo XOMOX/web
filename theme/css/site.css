@@ -106,11 +106,37 @@ h3 { font-size: 1.1875rem; margin: 1.75rem 0 0.5rem; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .prose blockquote { margin: 1.5rem 0; padding: 0.25rem 0 0.25rem 1rem; border-left: 3px solid var(--red); color: var(--muted); }
 .note { color: var(--muted); font-size: 0.9375rem; }
+/* Schmales Bildband unter der Überschrift (US #331, Metadaten Image/Image_alt). */
+.page-photo { margin: 1.5rem 0 2rem; }
+.page-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 12 / 5;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--soft);
+}
 
 /* Startseite */
 .hero { background: var(--soft); border-bottom: 1px solid var(--line); }
 .hero .wrap { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .hero h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3rem); }
+/* Foto rechts neben dem Hero-Text (US #331): nur auf breiten Bildschirmen. Die Adresse kommt als
+   --hero-photo aus home.html und wird nur in der Media Query benutzt – schmale Bildschirme laden das Bild nicht.
+   Die linke Textkante bleibt. */
+.hero-photo { display: none; }
+@media (min-width: 56rem) {
+    .hero-inner { display: flex; align-items: center; gap: 3rem; }
+    .hero-text { flex: 1 1 auto; }
+    .hero-photo {
+        display: block;
+        flex: 0 0 17rem;
+        aspect-ratio: 4 / 5;
+        background: var(--line) var(--hero-photo) center / cover no-repeat;
+        border-radius: 2px;
+    }
+}
 .kicker {
     margin: 0 0 0.75rem;
     color: var(--red);

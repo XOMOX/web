@@ -4,8 +4,9 @@
    - Läuft nur im Browser: keine Anfrage an einen Server. Antworten verlassen den Browser nur, wenn die Person
      bucht (Nachricht wird über sessionStorage an die Terminbuchung übergeben) oder selbst eine E-Mail schickt.
    - Zwischenstand nur als Komfort in localStorage; ist der Speicher gesperrt, läuft der Check trotzdem.
-   Regeln: "when" = {Frage: [Werte]}; "?" = keine Angabe (auch: Frage ausgeblendet), "*" = irgendeine Angabe;
-   alle Fragen müssen passen, mit "any": true genügt eine. Die erste passende Regel gewinnt. */
+   Regeln: "when" = {Frage: [Werte]}; "?" = keine Angabe, "*" = irgendeine Angabe; alle Fragen müssen passen, mit
+   "any": true genügt eine. Ergebnis (US #353): „larger“, sobald ein Grund dafür zutrifft, sonst „talk“, sobald ein
+   Grund dafür zutrifft, sonst „fits“. Gezeigt werden die zutreffenden Gründe des Ergebnisses. */
 (function () {
     'use strict';
 
@@ -15,10 +16,17 @@
     var D = JSON.parse(dataEl.textContent);
     var UI = D.ui;
     var LANG = document.documentElement.lang || 'de';
-    var STORE_KEY = 'xomox-check-v1-' + LANG;
+    var STORE_KEY = 'xomox-check-v2-' + LANG;
+    var OLD_STORE_KEYS = ['xomox-check-v1-de', 'xomox-check-v1-en'];  // Check bis US #353 mit anderen Fragen: verwerfen
+    var RESULTS = ['larger', 'talk', 'fits'];       // Vorrang, wie _CHECK_RESULTS in pelicanconf.py
     var HANDOFF_KEY = 'xomox-booking-message';  // liest booking.js (Feld „Nachricht“)
+    var REQUEST_KEY = 'xomox-request-message';  // liest request-form.js (Seite „Lösungstag anfragen“)
     var MSG_MAX = 2000;                          // Grenze der Buchungs-API für die Nachricht
+    var MAIL_MAX = 1900;  // Länge des ganzen mailto-Links
     var BOOKING = root.getAttribute('data-booking');
+    var REQUEST = root.getAttribute('data-request');
+    var OFFER = root.getAttribute('data-offer');
+    var CALL = root.getAttribute('data-call');
     var EMAIL = root.getAttribute('data-email');
 
     var questions = {};
@@ -29,6 +37,7 @@
     // ---------- Speicher (nur Komfort) ----------
     function load() {
         try {
+            OLD_STORE_KEYS.forEach(function (k) { window.localStorage.removeItem(k); });
             var s = JSON.parse(window.localStorage.getItem(STORE_KEY));
             if (s && typeof s === 'object' && s.answers) {
                 s.texts = s.texts || {};
@@ -66,16 +75,18 @@
     }
 
     // ---------- Antworten und Regeln ----------
-    function visible(q) { return !q.when || matches({ when: q.when }); }
-
-    /* Antwort einer Frage oder null (keine Angabe oder ausgeblendet). */
+    /* Antwort einer Frage oder null (keine Angabe). Werte, die es nicht mehr gibt, zählen als keine Angabe – sonst
+       träfe keine Regel zu und das Ergebnis hiesse „Passt gut“. */
     function answerOf(qid) {
         var q = questions[qid];
-        if (!q || (q.when && !visible(q))) return null;
+        if (!q) return null;
         var a = state.answers[qid];
         if (q.type === 'text') return (typeof a === 'string' && a.trim()) ? a.trim() : null;
-        if (q.type === 'multi') return (Array.isArray(a) && a.length) ? a : null;
-        return (typeof a === 'string' && a) ? a : null;
+        if (q.type === 'multi') {
+            a = Array.isArray(a) ? a.filter(function (v) { return optionOf(q, v); }) : [];
+            return a.length ? a : null;
+        }
+        return optionOf(q, a) ? a : null;
     }
 
     function matches(rule) {
@@ -91,27 +102,17 @@
         };
         return rule.any ? keys.some(test) : keys.every(test);
     }
-    function firstMatch(rules) {
-        for (var i = 0; i < rules.length; i++) if (matches(rules[i])) return rules[i];
-        return null;
-    }
 
     function evaluate() {
-        var lights = D.lights.map(function (l) {
-            var r = firstMatch(l.rules) || l['default'];
-            return { title: l.title, color: r.color, text: r.text };
-        });
-        var tr = firstMatch(D.tier.rules);
-        var tierKey = tr ? tr.tier : D.tier['default'];
-        var entry = firstMatch(D.entry.rules);
-        var checklist = D.checklist.filter(function (c) { return !c.when || matches(c); }).map(function (c) { return c.text; });
+        var hits = D.reasons.filter(matches);
+        var of = function (key) { return hits.filter(function (r) { return r.result === key; }); };
+        var key = RESULTS.filter(function (k) { return k === 'fits' || of(k).length; })[0];
         return {
-            lights: lights,
-            tierKey: tierKey,
-            tier: D.tier.tiers[tierKey],
-            unsure: tierKey !== 'open' && matches(D.tier.unsure) ? D.tier.unsure.text : '',
-            entry: entry ? entry.text : '',
-            checklist: checklist
+            key: key,
+            name: D.results[key].name,
+            text: D.results[key].text,
+            reasons: of(key).map(function (r) { return r.text; }),
+            checklist: D.checklist.filter(function (c) { return !c.when || matches(c); }).map(function (c) { return c.text; })
         };
     }
 
@@ -121,21 +122,19 @@
         if (a === null) return null;
         var cut = function (s) {
             s = String(s).replace(/\s+/g, ' ').trim();
-            return (maxLen && s.length > maxLen) ? { s: s.slice(0, maxLen - 1).trim() + '…', cut: true } : { s: s, cut: false };
+            return (maxLen && s.length > maxLen) ? { s: s.slice(0, maxLen - 1).replace(/[\uD800-\uDBFF]$/, '').trim() + '…', cut: true } : { s: s, cut: false };
         };
         var parts = [], truncated = false;
         (Array.isArray(a) ? a : [a]).forEach(function (v) {
             if (q.type === 'text') { var c = cut(v); parts.push(c.s); truncated = truncated || c.cut; return; }
             var o = optionOf(q, v);
             var label = o ? o.label : v;
-            var extra = o && o.extra ? (state.texts[q.id + ':' + v] || '').trim() : '';
+            var extra = o && o.extra ? String(state.texts[q.id + ':' + v] || '').trim() : '';
             if (extra) { var c2 = cut(extra); label += ': ' + c2.s; truncated = truncated || c2.cut; }
             parts.push(label);
         });
         return { s: parts.join(', '), cut: truncated };
     }
-
-    function colorName(c) { return UI['color_' + c]; }
 
     /* Statusmeldung in einer role="status"-Region – leicht verzögert, damit Screenreader sie ansagen. */
     function announce(region, text) {
@@ -146,21 +145,15 @@
 
     // ---------- Texte für Mail, Kopieren, Download, Buchung ----------
     function fullText() {
-        var r = evaluate(), lines = [UI.result_title, ''];
-        lines.push(UI.tier_title + ': ' + r.tier.name + (r.tier.price ? ' (' + r.tier.price + ')' : ''));
-        lines.push(r.tier.text);
-        if (r.unsure) lines.push(r.unsure);
-        lines.push(D.tier.price_note, '');
-        lines.push(UI.lights_title + ':');
-        r.lights.forEach(function (l) { lines.push('- ' + l.title + ': ' + colorName(l.color) + ' – ' + l.text); });
-        if (r.entry) lines.push('', UI.entry_title + ': ' + r.entry);
+        var r = evaluate(), lines = [UI.summary_head + ' – ' + UI.result_title + ': ' + r.name, r.text, '', UI.why_title + ':'];
+        r.reasons.forEach(function (t) { lines.push('- ' + t); });
+        lines.push(UI.estimate);
         lines.push('', UI.checklist_title + ':');
         r.checklist.forEach(function (c) { lines.push('- ' + c); });
         lines.push('', UI.answers_title + ':');
         D.steps.forEach(function (s) {
             lines.push('', s.title);
             s.questions.forEach(function (q) {
-                if (!visible(q)) return;
                 var t = answerText(q);
                 lines.push(q.id + ' ' + q.label + ' ' + (t ? t.s : UI.no_answer));
             });
@@ -168,28 +161,31 @@
         return lines.join('\n');
     }
 
-    /* Kurzfassung für das Feld „Nachricht“ der Terminbuchung – immer unter MSG_MAX Zeichen. */
-    function compactText() {
-        var r = evaluate();
-        var head = [UI.summary_head + ' – ' + UI.tier_title + ': ' + r.tier.name,
-            r.lights.map(function (l) { return l.title + ' ' + colorName(l.color); }).join(' · ')];
-        var limits = [200, 120, 80, 50, 30];
-        for (var i = 0; i < limits.length; i++) {
-            var cut = false, lines = head.slice();
-            D.steps.forEach(function (s) {
-                s.questions.forEach(function (q) {
-                    var t = answerText(q, limits[i]);
-                    if (!t) return;
-                    cut = cut || t.cut;
-                    lines.push(q.id + ' ' + q.short + ': ' + t.s);
+    /* Kurzfassung der Antworten, so ausführlich wie passt: erst Freitexte kürzen, dann die Gründe weglassen, zuletzt
+       Zeilen am Ende. passt(text) prüft die Länge; ohne Angabe gilt die Grenze des Feldes „Nachricht“ der Buchung. */
+    function compactText(passt) {
+        passt = passt || function (t) { return t.length < MSG_MAX; };
+        var r = evaluate(), limits = [200, 120, 80, 50, 30], lines;
+        for (var v = 0; v < 2; v++) {
+            var head = [UI.summary_head + ' – ' + UI.result_title + ': ' + r.name].concat(
+                v ? [] : r.reasons.map(function (t) { return '- ' + t; }), ['', UI.answers_title + ':']);
+            for (var i = 0; i < limits.length; i++) {
+                var cut = v > 0;
+                lines = head.slice();
+                D.steps.forEach(function (s) {
+                    s.questions.forEach(function (q) {
+                        var t = answerText(q, limits[i]);
+                        if (!t) return;
+                        cut = cut || t.cut;
+                        lines.push(q.id + ' ' + q.short + ': ' + t.s);
+                    });
                 });
-            });
-            if (cut) lines.push(UI.truncated);
-            var text = lines.join('\n');
-            if (text.length < MSG_MAX) return text;
+                var text = lines.concat(cut ? [UI.truncated] : []).join('\n');
+                if (passt(text)) return text;
+            }
         }
-        // Notbremse: Zeilen abschneiden
-        return text.slice(0, MSG_MAX - UI.truncated.length - 3).replace(/\n[^\n]*$/, '') + '\n' + UI.truncated;
+        while (lines.length > 1 && !passt(lines.concat(UI.truncated).join('\n'))) lines.pop();
+        return lines.concat(UI.truncated).join('\n');
     }
 
     function htmlDocument() {
@@ -200,19 +196,15 @@
             '<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1d1d1f}',
             'dt{font-weight:600;margin-top:.75rem}dd{margin:0}h2{margin-top:2rem}</style></head><body>',
             '<h1>' + esc(UI.result_title) + '</h1>',
-            '<p><strong>' + esc(UI.tier_title) + ': ' + esc(r.tier.name) + '</strong>' + (r.tier.price ? ' – ' + esc(r.tier.price) : '') + '<br>' + esc(r.tier.text) + '</p>'];
-        if (r.unsure) h.push('<p>' + esc(r.unsure) + '</p>');
-        h.push('<p>' + esc(D.tier.price_note) + '</p>', '<h2>' + esc(UI.lights_title) + '</h2><ul>');
-        r.lights.forEach(function (l) { h.push('<li><strong>' + esc(l.title) + ': ' + esc(colorName(l.color)) + '</strong> – ' + esc(l.text) + '</li>'); });
-        h.push('</ul>');
-        if (r.entry) h.push('<h2>' + esc(UI.entry_title) + '</h2><p>' + esc(r.entry) + '</p>');
+            '<p><strong>' + esc(r.name) + '</strong><br>' + esc(r.text) + '</p>', '<h2>' + esc(UI.why_title) + '</h2><ul>'];
+        r.reasons.forEach(function (t) { h.push('<li>' + esc(t) + '</li>'); });
+        h.push('</ul><p>' + esc(UI.estimate) + '</p>');
         h.push('<h2>' + esc(UI.checklist_title) + '</h2><ul>');
         r.checklist.forEach(function (c) { h.push('<li>' + esc(c) + '</li>'); });
         h.push('</ul><h2>' + esc(UI.answers_title) + '</h2>');
         D.steps.forEach(function (s) {
             h.push('<h3>' + esc(s.title) + '</h3><dl>');
             s.questions.forEach(function (q) {
-                if (!visible(q)) return;
                 var t = answerText(q);
                 h.push('<dt>' + esc(q.id + ' ' + q.label) + '</dt><dd>' + esc(t ? t.s : UI.no_answer) + '</dd>');
             });
@@ -228,6 +220,13 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    }
+
+    /* Text für die E-Mail: Anrede, Kurzfassung, Schluss. Gemessen wird der fertige Link: Umlaute und Umbrüche werden
+       darin länger, und manche Mailprogramme schneiden ab rund 2000 Zeichen ab oder öffnen sich gar nicht. */
+    function mailText(greeting) {
+        var wrap = function (t) { return greeting + '\n' + t + '\n\n' + UI.mail_attach + '\n' + UI.mail_closing; };
+        return wrap(compactText(function (t) { return mailtoHref(wrap(t)).length <= MAIL_MAX; }));
     }
 
     function mailtoHref(body) {
@@ -279,11 +278,9 @@
                     state.answers[q.id] = o.value;
                 }
                 save();
-                // Zusatzfelder und abhängige Fragen nachziehen, ohne den Fokus zu verlieren
                 list.querySelectorAll('.ck-extra').forEach(function (x) {
                     x.hidden = !x.previousElementSibling.querySelector('input').checked;
                 });
-                refreshDependents();
             });
             list.appendChild(row);
         });
@@ -297,7 +294,6 @@
                 list.querySelectorAll('.ck-extra').forEach(function (x) { x.hidden = true; });
                 reset.hidden = true;
                 save();
-                refreshDependents();
                 var first = list.querySelector('input');
                 if (first) first.focus();
             });
@@ -305,12 +301,6 @@
             fs.appendChild(reset);
         }
         return fs;
-    }
-
-    function refreshDependents() {
-        root.querySelectorAll('[data-qid]').forEach(function (wrap) {
-            wrap.hidden = !visible(questions[wrap.getAttribute('data-qid')]);
-        });
     }
 
     function renderStep() {
@@ -322,8 +312,7 @@
             [el('span', { style: 'width:' + Math.round((state.step + 1) / total * 100) + '%' })]);
         var qs = el('div', { class: 'ck-questions' });
         step.questions.forEach(function (q) {
-            var wrap = el('div', { 'data-qid': q.id, hidden: !visible(q) }, [renderQuestion(q)]);
-            qs.appendChild(wrap);
+            qs.appendChild(el('div', { 'data-qid': q.id }, [renderQuestion(q)]));
         });
         var back = el('button', { type: 'button', class: 'ck-btn ck-secondary', disabled: state.step === 0, text: UI.back });
         var skip = el('button', { type: 'button', class: 'ck-btn ck-link', text: UI.skip_step });
@@ -339,7 +328,8 @@
     }
 
     function intro() {
-        var skipHref = BOOKING || ('mailto:' + EMAIL + '?subject=' + encodeURIComponent(UI.title_mail));
+        // Ohne Vorab-Check: oben auf der Seite, wo Lösungstag und Erstgespräch zur Wahl stehen
+        var skipHref = BOOKING.split('#')[0] || ('mailto:' + EMAIL + '?subject=' + encodeURIComponent(UI.title_mail));
         return el('div', { class: 'ck-intro' }, [
             el('p', { class: 'ck-note' }, [el('strong', { text: UI.confidential }), ' ' + UI.optional]),
             el('p', {}, [el('a', { href: skipHref, class: 'ck-skip', text: BOOKING ? UI.skip_link : UI.skip_mail })])
@@ -364,6 +354,21 @@
     }
 
     // ---------- Darstellung: Ergebnis ----------
+    /* Link, der etwas an die nächste Seite mitgibt. Mit Zeitstempel: booking.js und request-form.js übernehmen nur eine
+       frische Übergabe, nicht eine liegengebliebene. */
+    function handoff(link, key, data) {
+        link.addEventListener('click', function () {
+            var d = data();
+            d.t = Date.now();
+            try { window.sessionStorage.setItem(key, JSON.stringify(d)); } catch (e) { /* dann ohne Vorbelegung */ }
+        });
+        return link;
+    }
+    function toBooking(link) { return handoff(link, HANDOFF_KEY, function () { return { m: compactText() }; }); }
+    function toRequest(link) {
+        return handoff(link, REQUEST_KEY, function () { return { m: compactText(), mail: mailText(UI.request_greeting) }; });
+    }
+
     function renderResult() {
         var r = evaluate();
         var status = el('p', { class: 'ck-status', role: 'status' });
@@ -371,28 +376,15 @@
             el('h2', { id: 'ck-result-title', tabindex: '-1', text: UI.result_title })
         ]);
 
-        var tier = el('div', { class: 'ck-tier ck-tier-' + r.tierKey }, [
-            el('p', { class: 'ck-tier-label', text: UI.tier_title }),
-            el('p', { class: 'ck-tier-name', text: r.tier.name }),
-            r.tier.price ? el('p', { class: 'ck-tier-price', text: r.tier.price }) : null,
-            el('p', { text: r.tier.text }),
-            r.unsure ? el('p', { class: 'ck-unsure', text: r.unsure }) : null,
-            el('p', { class: 'ck-muted', text: D.tier.price_note })
-        ]);
-        box.appendChild(tier);
+        box.appendChild(el('div', { class: 'ck-outcome' }, [
+            el('p', { class: 'ck-outcome-name', text: r.name }), el('p', { text: r.text })
+        ]));
 
-        box.appendChild(el('h3', { text: UI.lights_title }));
-        var ul = el('ul', { class: 'ck-lights' });
-        r.lights.forEach(function (l) {
-            ul.appendChild(el('li', { class: 'ck-light ck-' + l.color }, [
-                el('span', { class: 'ck-dot', 'aria-hidden': 'true' }),
-                el('div', {}, [el('strong', { text: l.title }), ' ', el('span', { class: 'ck-color', text: '(' + colorName(l.color) + ')' }),
-                    el('p', { text: l.text })])
-            ]));
-        });
-        box.appendChild(ul);
-
-        if (r.entry) box.appendChild(el('div', {}, [el('h3', { text: UI.entry_title }), el('p', { text: r.entry })]));
+        box.appendChild(el('h3', { text: UI.why_title }));
+        var why = el('ul', { class: 'ck-reasons' });
+        r.reasons.forEach(function (t) { why.appendChild(el('li', { text: t })); });
+        box.appendChild(why);
+        box.appendChild(el('p', { class: 'ck-muted', text: UI.estimate }));
 
         box.appendChild(el('h3', { text: UI.checklist_title }));
         var cl = el('ul', { class: 'ck-checklist' });
@@ -402,17 +394,13 @@
         // Aktionen
         box.appendChild(el('h3', { text: UI.actions_title }));
         var actions = el('div', { class: 'ck-actions' });
-        if (BOOKING) {
-            var book = el('a', { class: 'button', href: BOOKING, text: UI.book });
-            book.addEventListener('click', function () {
-                // mit Zeitstempel: booking.js übernimmt nur eine frische Übergabe (nicht eine liegengebliebene)
-                try { window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ t: Date.now(), m: compactText() })); } catch (e) { /* dann ohne Vorbelegung */ }
-            });
-            actions.appendChild(book);
-        }
+        // Hauptknopf je Ergebnis: „passt gut“ → Lösungstag anfragen, sonst Termin für das Erstgespräch
+        var fits = r.key === 'fits';
+        if (fits) actions.appendChild(toRequest(el('a', { class: 'button', href: REQUEST, text: UI.request })));
+        else if (BOOKING) actions.appendChild(toBooking(el('a', { class: 'button', href: BOOKING, text: UI.book })));
         // Kurzfassung statt Volltext: lange mailto-Links schneiden manche Mailprogramme ab (Outlook ab ~2000 Zeichen)
-        var mail = el('a', { class: BOOKING ? 'ck-btn ck-secondary' : 'button',
-            href: mailtoHref(UI.mail_greeting + '\n' + compactText() + '\n\n' + UI.mail_attach + '\n' + UI.mail_closing), text: UI.mail });
+        var mail = el('a', { class: fits || BOOKING ? 'ck-btn ck-secondary' : 'button',
+            href: mailtoHref(mailText(UI.mail_greeting)), text: UI.mail });
         actions.appendChild(mail);
         var copy = el('button', { type: 'button', class: 'ck-btn ck-secondary', text: UI.copy });
         copy.addEventListener('click', function () {
@@ -431,14 +419,17 @@
         actions.appendChild(html);
         box.appendChild(actions);
         box.appendChild(status);
-        box.appendChild(el('p', { class: 'ck-muted', text: (BOOKING ? UI.book_note + ' ' : '') + UI.mail_note }));
+        // Zweiter Weg als Textzeile
+        var call = el('a', { href: BOOKING || CALL, text: UI.call_link });
+        box.appendChild(el('p', { class: 'ck-second' }, fits ? [UI.call_first + ' ', BOOKING ? toBooking(call) : call]
+            : [UI.offer_first + ' ', el('a', { href: OFFER, text: UI.offer_link })]));
+        box.appendChild(el('p', { class: 'ck-muted', text: (fits ? UI.request_note + ' ' : '') + (BOOKING ? UI.book_note + ' ' + UI.mail_note : UI.mail_only_note) }));
 
         // Alle Antworten
         var answers = el('details', { class: 'ck-answers' }, [el('summary', { text: UI.answers_title })]);
         D.steps.forEach(function (s) {
             var dl = el('dl');
             s.questions.forEach(function (q) {
-                if (!visible(q)) return;
                 var t = answerText(q);
                 dl.appendChild(el('dt', { text: q.label }));
                 dl.appendChild(el('dd', { text: t ? t.s : UI.no_answer }));
@@ -480,6 +471,11 @@
     // Für Tests: Auswertung und Kurzfassung ohne Klicken abrufbar (verändert nichts).
     window.xomoxCheck = { evaluate: evaluate, compactText: compactText, fullText: fullText, state: function () { return state; } };
 
-    render();
+    // Ein unbrauchbarer Zwischenstand darf den Check nicht dauerhaft lahmlegen: dann neu beginnen
+    try { render(); } catch (e) {
+        state = { answers: {}, texts: {}, step: 0, done: false };
+        clearStore();
+        render();
+    }
     root.hidden = false;
 }());

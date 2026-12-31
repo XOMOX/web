@@ -82,6 +82,7 @@
 .bk-calendar.bk-loading { opacity: 0.45; }
 .bk-cal-head { padding-bottom: 0.2rem; color: var(--muted); font-size: 0.8125rem; font-weight: 600; text-align: center; }
 .bk-cal-day {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -129,6 +130,22 @@ button.bk-cal-day:hover { border-color: var(--red); }
     border-radius: 50%;
     vertical-align: 0.05em;
 }
+/* Feiertag (US #348): Raute oben links – nur ein Hinweis, der Tag bleibt buchbar */
+.bk-cal-holiday {
+    display: inline-block;
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1.5px solid var(--ink);
+    transform: rotate(45deg);
+}
+.bk-cal-day .bk-cal-holiday { position: absolute; top: 0.3rem; left: 0.3rem; }
+.bk-holiday-note { display: block; font-size: 0.875rem; font-weight: 600; }
+.bk-holiday-hint { margin: 0 0 0.75rem; padding: 0.6rem 0.9rem; border-left: 3px solid var(--ink); background: var(--soft); }
+.bk-month-holidays { margin-top: 0.9rem; font-size: 0.875rem; }
+.bk-month-holidays p { margin: 0 0 0.25rem; font-weight: 600; }
+.bk-month-holidays ul { margin: 0; padding: 0; list-style: none; }
+.bk-month-holidays li { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
 .bk-legend {
     display: flex;
     flex-wrap: wrap;
@@ -218,4 +235,15 @@ button.bk-cal-day:hover { border-color: var(--red); }
 @media (max-width: 25rem) {
     .bk-calendar { gap: 0.15rem; }
     .bk-cal-day { min-height: 2.75rem; font-size: 0.875rem; }
+    .bk-cal-day .bk-cal-holiday { top: 0.15rem; left: 0.15rem; width: 0.35rem; height: 0.35rem; }
 }
+
+/* Auswahl oben auf der Seite: Lösungstag oder Erstgespräch (US #351) */
+.bk-offers { display: grid; gap: 1.25rem; margin: 1.5rem 0 3rem; }
+@media (min-width: 48rem) { .bk-offers { grid-template-columns: 1.4fr 1fr; } }
+.bk-offers[hidden] { display: none; }
+.bk-offers > div { padding: 1.75rem; border: 1px solid var(--line); border-radius: 2px; }
+.bk-offers > .main { background: var(--pale); border-color: var(--pale); }
+.bk-offers h2 { margin: 0 0 0.5rem; }
+.bk-offers p { margin: 0 0 1rem; }
+.bk-offers p:last-child { margin-bottom: 0; }

@@ -3,25 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Book a meeting – free initial call | XOMOX</title>
-    <meta name="description" content="Book a meeting with Peter Wiens: choose a free time online for a free initial call – via Microsoft Teams, calendar invitation included.">
+    <title>Book a meeting – Solution Day or free initial call | XOMOX</title>
+    <meta name="description" content="Book a meeting with XOMOX: request a Solution Day at your premises or choose a free time for a free initial call via Microsoft Teams.">
     <link rel="canonical" href="https://xomox.swiss/en/booking">
     <link rel="alternate" hreflang="en" href="https://xomox.swiss/en/booking">
     <link rel="alternate" hreflang="de" href="https://xomox.swiss/termin">
     <link rel="alternate" hreflang="x-default" href="https://xomox.swiss/termin">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="XOMOX">
-    <meta property="og:title" content="Book a meeting – free initial call | XOMOX">
-    <meta property="og:description" content="Book a meeting with Peter Wiens: choose a free time online for a free initial call – via Microsoft Teams, calendar invitation included.">
+    <meta property="og:title" content="Book a meeting – Solution Day or free initial call | XOMOX">
+    <meta property="og:description" content="Book a meeting with XOMOX: request a Solution Day at your premises or choose a free time for a free initial call via Microsoft Teams.">
     <meta property="og:url" content="https://xomox.swiss/en/booking">
     <meta property="og:image" content="https://xomox.swiss/assets/img/xomox_logo.png">
     <meta property="og:locale" content="en_GB">
     <meta property="og:locale:alternate" content="de_CH">
     <link rel="icon" type="image/png" sizes="64x64" href="../assets/img/xomox_icon.png">
     <link rel="icon" type="image/svg+xml" href="../assets/img/xomox_icon.svg">
-    <link rel="stylesheet" href="../theme/css/site.css?v=cf4b17df26">
+    <link rel="stylesheet" href="../theme/css/site.css?v=b13e4f9819">
     <meta name="referrer" content="no-referrer">
-    <link rel="stylesheet" href="../theme/css/booking.css">
+    <link rel="stylesheet" href="../theme/css/booking.css?v=b13e4f9819">
 </head>
 <body>
     <a class="skip" href="#inhalt">Skip to content</a>
@@ -30,10 +30,10 @@
             <a class="logo" href="../en/"><img src="../assets/img/xomox_logo.svg" alt="XOMOX – Home" width="56" height="56"></a>
             <nav class="nav" aria-label="Main navigation">
                 <ul>
-                    <li><a href="../en/solutions">Solutions</a></li>
+                    <li><a href="../en/solution-day">Solution Day</a></li>
                     <li><a href="../en/about">About me</a></li>
                     <li><a href="../en/contact">Contact</a></li>
-                    <li><a class="nav-cta" href="../en/first-call" aria-current="page">Initial call</a></li>
+                    <li><a class="nav-cta" href="../en/booking" aria-current="page">Book</a></li>
                 </ul>
             </nav>
             <ul class="lang" aria-label="Language">
@@ -43,16 +43,27 @@
     </header>
     <main id="inhalt">
         <div class="wrap bk-page">
-            <div class="prose bk-intro">
-                <h1>Book a meeting</h1>
-<p>Choose a free time for a free initial call – you will receive a calendar
-invitation.</p>
-            </div>
+            <h1>Book a meeting</h1>
+<div class="bk-offers">
+<div class="main">
+<h2>Solution Day</h2>
+<p>Your app in a day, at your premises. CHF 2,400 fixed price, plus VAT. You choose all the dates yourself.</p>
+<p><a class="button" href="../en/request-solution-day">Request a Solution Day</a></p>
+<p><a href="../en/solution-day">How the Solution Day works</a></p>
+</div>
+<div>
+<h2>Free initial call</h2>
+<p>45 minutes via Teams, without obligation. You will find free times <a href="#bk-call">right below</a>.</p>
+<p><a href="../en/first-call">What to expect from the initial call</a></p>
+</div>
+</div>
+<h2 id="bk-call">Book an initial call</h2>
+<p>Choose a free time, you will receive a calendar invitation.</p>
 
             <div id="bk-fallback" class="bk-panel bk-fallback">
                 <h2>Arrange a meeting by email</h2>
                 <p>Send us a short note about what you have in mind – we will get back to you with suggested times.</p>
-                <p><a class="button" href="mailto:beratung@xomox.swiss?subject=Meeting%20Solutions%20that%20last&amp;body=Hello%20Mr%20Wiens%0A%0AI%20would%20like%20to%20arrange%20a%20meeting.%0A%0AWhat%20it%20is%20about%3A%0A%0ATimes%20that%20suit%20me%3A%0A%0ABest%20regards%0A">Write an email</a></p>
+                <p><a class="button" href="mailto:beratung@xomox.swiss?subject=Meeting%20request&amp;body=Hello%20Mr%20Wiens%0A%0AI%20would%20like%20to%20arrange%20a%20meeting.%0A%0AWhat%20it%20is%20about%3A%0A%0ATimes%20that%20suit%20me%3A%0A%0ABest%20regards%0A">Write an email</a></p>
             </div>
 
             <div id="bk" class="bk" hidden data-api="https://xomox.consulting/api/public/booking/" data-key="bk_zqR8H535afPClyI0GSMNNUZhRIMJiVz6" data-email="beratung@xomox.swiss">
@@ -92,7 +103,9 @@ invitation.</p>
                         <ul class="bk-legend" aria-hidden="true">
                             <li><span class="bk-cal-dot"></span> free</li>
                             <li id="bk-legend-short" hidden><span class="bk-cal-ring"></span> shorter slots only (minutes)</li>
+                            <li id="bk-legend-holiday" hidden><span class="bk-cal-holiday"></span> public holiday</li>
                         </ul>
+                        <div id="bk-month-holidays" class="bk-month-holidays" hidden></div>
                         <p id="bk-status" class="bk-sr" role="status"></p>
                         <div id="bk-day-slots" class="bk-day-slots"></div>
                         <p class="bk-hint">Times are Zurich time. Nothing suitable? <a href="#bk-request" id="bk-to-request">Request a meeting</a> – we will suggest times.</p>
@@ -139,15 +152,15 @@ invitation.</p>
                 </aside>
             </div>
         </div>
-        <script type="application/json" id="bk-text">{"and_more": " and later", "bad_email": "Please enter a valid email address.", "clock": "{t}", "confirmed": "The meeting is confirmed immediately.", "day_free": "{day}: {n} minutes free", "day_none": "{day}: nothing free", "day_nothing": "Nothing is free on this day.", "day_out": "{day}: not bookable", "day_short": "{day}: only shorter free, up to {n} minutes", "days_n": "{n} days with free times", "days_one": "1 day with free times", "days_short": ", {n} only with shorter ones", "decimal": ".", "done_confirmed": "{when}. The calendar invitation{teams} is on its way to {email}.", "done_confirmed_title": "Your meeting is booked", "done_request": "We will get back to you with suggested times at {email}.", "done_request_title": "Thank you for your request", "done_tentative": "{when}. We will confirm it shortly; you will then receive the invitation{teams} at {email}.", "done_tentative_title": "Thank you \u2013 your meeting is reserved", "err_404": "Online booking is not available right now. Please write to us at {email}.", "err_409": "This time has just been taken. Please choose another one.", "err_422": "Please check your details.", "err_429": "There are too many requests right now. Please try again in a few minutes.", "err_other": "Sorry, that did not work. Please try again or write to us at {email}.", "fill": "Please fill in.", "host_none": "Nothing can be booked with this person right now. Please choose someone else.", "hour_one": "1 hour", "hours": "{n} hours", "hours_hint": "{min} to {max} hours", "hours_short": "{n} h", "loading": "Loading free times \u2026", "locale": "en-GB", "min_short": "{n} min", "minutes": "{n} minutes", "month_none": "Nothing is free this month. Have a look at the next month \u2013 or request a meeting.", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "not_chosen": "not chosen yet", "onsite": "On site", "preview_done": "Preview: nothing was booked and nothing was sent.", "shorter": "There is no {want} slot free on this day. {offer} would work at {times}.", "step1_duration": "Length", "step1_host": "Person and length", "step1_kind": "Type and length", "teams": "Microsoft Teams", "tentative": "The meeting is provisional until we confirm it.", "use_shorter": "Take {d}", "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "with_teams": " with a Teams link"}</script>
-        <script src="../theme/js/booking.js"></script>
+        <script type="application/json" id="bk-text">{"and_more": " and later", "bad_email": "Please enter a valid email address.", "clock": "{t}", "confirmed": "The meeting is confirmed immediately.", "day_free": "{day}: {n} minutes free", "day_none": "{day}: nothing free", "day_nothing": "Nothing is free on this day.", "day_out": "{day}: not bookable", "day_short": "{day}: only shorter free, up to {n} minutes", "days_n": "{n} days with free times", "days_one": "1 day with free times", "days_short": ", {n} only with shorter ones", "decimal": ".", "done_confirmed": "{when}. The calendar invitation{teams} is on its way to {email}.", "done_confirmed_title": "Your meeting is booked", "done_request": "We will get back to you with suggested times at {email}.", "done_request_title": "Thank you for your request", "done_tentative": "{when}. We will confirm it shortly; you will then receive the invitation{teams} at {email}.", "done_tentative_title": "Thank you \u2013 your meeting is reserved", "err_404": "Online booking is not available right now. Please write to us at {email}.", "err_409": "This time has just been taken. Please choose another one.", "err_422": "Please check your details.", "err_429": "There are too many requests right now. Please try again in a few minutes.", "err_other": "Sorry, that did not work. Please try again or write to us at {email}.", "fill": "Please fill in.", "holiday": "Public holiday: {name}", "holiday_field": "name_en", "holiday_half": "Half-day public holiday: {name}", "holidays_in": "Public holidays in {month}", "host_none": "Nothing can be booked with this person right now. Please choose someone else.", "hour_one": "1 hour", "hours": "{n} hours", "hours_hint": "{min} to {max} hours", "hours_short": "{n} h", "loading": "Loading free times \u2026", "locale": "en-GB", "min_short": "{n} min", "minutes": "{n} minutes", "month_none": "Nothing is free this month. Have a look at the next month \u2013 or request a meeting.", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "not_chosen": "not chosen yet", "onsite": "On site", "preview_done": "Preview: nothing was booked and nothing was sent.", "shorter": "There is no {want} slot free on this day. {offer} would work at {times}.", "step1_duration": "Length", "step1_host": "Person and length", "step1_kind": "Type and length", "teams": "Microsoft Teams", "tentative": "The meeting is provisional until we confirm it.", "use_shorter": "Take {d}", "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "with_teams": " with a Teams link"}</script>
+        <script src="../theme/js/booking.js?v=b13e4f9819"></script>
     </main>
     <footer class="site-footer">
         <div class="wrap footer-inner">
             <div class="footer-contact">
                 <strong>XOMOX GmbH</strong><br>
                 Am Schanzengraben 23, 8002 Zurich, Switzerland<br>
-                <a href="mailto:beratung@xomox.swiss">beratung@xomox.swiss</a> · <a href="tel:+41767572550">+41 76 757 25 50</a>
+                <a href="mailto:beratung@xomox.swiss">beratung@xomox.swiss</a>
             </div>
             <nav class="footer-nav" aria-label="More pages">
                 <ul>

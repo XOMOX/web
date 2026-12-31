@@ -1,0 +1,59 @@
+/* Beispielrapport (US #352) – nur auf beispielrapport.html / en/sample-report.html. Der Rapport trägt bewusst die Farbe der erfundenen
+   Firma, nicht das Rot von XOMOX. Tippflächen ≥ 44 px, Fokus sichtbar. */
+.rp-page { --firm: #175c6b; padding-bottom: 3rem; }
+.rp { max-width: 40rem; scroll-margin-top: 1rem; }
+.rp-privacy { background: var(--pale); border-left: 3px solid var(--firm); padding: 0.75rem 1rem; margin: 1.25rem 0; font-weight: 600; }
+.rp-card { border: 1px solid var(--line); border-top: 8px solid var(--firm); border-radius: 6px; padding: 1.25rem 1.25rem 1.5rem; background: #fff; box-shadow: 0 6px 24px rgb(29 29 31 / 8%); }
+.rp-head { display: flex; gap: 0.875rem; align-items: center; color: var(--firm); }
+.rp-head svg { flex: none; }
+.rp-head p { margin: 0; line-height: 1.35; font-size: 0.9375rem; color: var(--muted); }
+.rp-head strong { font-size: 1.125rem; color: var(--firm); }
+.rp-card h2 { margin: 1.25rem 0 1rem; font-size: 1.5rem; }
+.rp-card h2 span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.rp-card h3 { margin: 1.5rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.0625rem; color: var(--firm); }
+.rp h2:focus { outline: none; }
+.rp-field { margin-bottom: 1rem; min-width: 0; }
+.rp-field label, .rp-label { display: block; margin: 0 0 0.25rem; font-size: 0.9375rem; font-weight: 600; }
+.rp-card input, .rp-card textarea {
+    display: block; width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem 0.7rem; font: inherit; color: inherit;
+    border: 1px solid #8b9196; border-radius: 6px; background: #fff; text-align: left; -webkit-appearance: none; appearance: none;
+}
+.rp-card input { height: 46px; }
+.rp-card textarea { resize: vertical; line-height: 1.5; }
+.rp-row { display: grid; gap: 0 1rem; }
+.rp-times { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.6rem; align-items: end; }
+.rp-times input { padding: 0.5rem 0.4rem; }
+.rp-total { margin: 0 0 1.25rem; }
+.rp-total output { font-weight: 600; }
+.rp-material { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.rp-pad { position: relative; border: 1px solid #8b9196; border-radius: 6px; background: linear-gradient(var(--ink), var(--ink)) 50% 74% / 90% 1px no-repeat #fbfbfc; }
+/* Das Seitenverhältnis steht auch in report.js (RATIO). */
+.rp-pad canvas { display: block; width: 100%; aspect-ratio: 5 / 2; cursor: crosshair; touch-action: none; }
+.rp-pad, .rp-pad * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rp-pad span { position: absolute; left: 5%; bottom: 30%; color: var(--muted); pointer-events: none; }
+/* Abstand zum Feld: Chrome rechnet eine Berührung knapp darüber sonst dem Knopf „Unterschrift löschen“ zu */
+.rp-pad-actions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 1.25rem 0 1rem; }
+.rp-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0; font: inherit; color: var(--red);
+    background: none; border: 0; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; text-align: left;
+}
+.rp-link[hidden] { display: none; }
+.rp-error { margin: 0 0 1rem; padding: 0.75rem 1rem; border-left: 3px solid var(--red); background: var(--soft); color: var(--red); font-weight: 600; }
+.rp-submit { width: 100%; border: 0; font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
+.rp :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.rp-result { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.rp-result h2 { margin-top: 0; }
+.rp-paper { margin: 1.5rem 0 2rem; }
+.rp-paper svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 24px rgb(29 29 31 / 12%); }
+.rp-next { background: var(--pale); padding: 1.25rem 1.5rem; }
+.rp-next p { margin: 0 0 1rem; }
+.rp-next p:last-child { margin: 0; }
+@media (min-width: 40rem) {
+    .rp-row { grid-template-columns: 1fr 1fr; }
+    .rp-times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rp-card { padding: 1.75rem 2rem 2rem; }
+    .rp-submit { width: auto; }
+}
+
+/* Nur für Screenreader */
+.rp-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

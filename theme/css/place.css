@@ -1,0 +1,59 @@
+/* Ort und Gesamtpreis (US #356) – Ortsfeld mit Vorschlagsliste. Farben und Variablen aus site.css. */
+.pl { max-width: 32rem; margin: 1.5rem 0; }
+.pl label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.pl-box { position: relative; }
+.pl input {
+    width: 100%;
+    font: inherit;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #c9c9cf;
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+}
+.pl input:focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); }
+.pl-list {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-height: 19.5rem;
+    overflow-y: auto;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #c9c9cf;
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgb(29 29 31 / 12%);
+}
+.pl [hidden] { display: none; }
+.pl-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.pl-list li + li { border-top: 1px solid var(--line); }
+.pl-list li:hover { background: var(--pale); }
+.pl-list li[aria-selected="true"] { background: var(--pale); box-shadow: inset 3px 0 0 var(--red); }
+.pl-canton { flex: none; color: var(--muted); font-size: 0.9375rem; }
+.pl-result { margin: 0.75rem 0 0; padding: 0.75rem 1rem; background: var(--pale); border-left: 3px solid var(--red); }
+.pl-result strong { display: block; }
+.pl-hint { color: var(--muted); font-size: 0.9375rem; margin: 0.75rem 0 0; }
+.pl-source { color: var(--muted); font-size: 0.8125rem; margin: 0.25rem 0 0; }
+.pl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

@@ -10,6 +10,8 @@
    - Ein Code kommt nur über den Link (#code=… empfohlen, ?code=… landet im Server-Log); die Seite erwähnt ihn
      nirgends und entfernt ihn sofort aus der Adresszeile. Mit gültigem Code: Personen-Auswahl, Vor Ort, längere
      Termine und freie Dauer in Stunden, Adresse vorbelegt, Termin sofort fest.
+   - Feiertage sind gekennzeichnet (US #348, /slots: holidays) – nur ein Hinweis, der Tag bleibt buchbar. Fehlt das
+     Feld, gibt es keinen Hinweis.
    - #vorschau zeigt die Seite mit simulierter API (Beispieltermine, Beispiel-Code K7QM-4R2X-9HTB mit zwei
      Personen) – es wird nichts gesendet. */
 (function () {
@@ -24,6 +26,7 @@
     var TZ = 'Europe/Zurich';  // die API rechnet in Europe/Berlin – gleiche Uhrzeit
     var NO_CODE_DURATIONS = [15, 30, 45];
     var CODE_DURATIONS = [30, 45, 60, 90, 120];
+    var CALL_MINUTES = 45;  // Vorauswahl ohne Code: das Erstgespräch dauert 45 Minuten (US #351)
 
     function $(id) { return document.getElementById(id); }
     function fmt(text, values) {
@@ -81,7 +84,7 @@
 
     // ---------- Zustand ----------
     var st = {
-        kind: 'teams', minutes: 30, code: '', withCode: false, month: '', day: null, slot: null,
+        kind: 'teams', minutes: CALL_MINUTES, code: '', withCode: false, month: '', day: null, slot: null,
         busy: false, loaded: false, cache: null,
         // aus /config bzw. der Slot-Antwort (für die gewählte Person)
         kinds: ['teams'], maxMinutes: 45, defaults: { teams: 30, onsite: 30 }, horizon: 60,
@@ -210,6 +213,7 @@
         $('bk-sum-dur').textContent = st.minutes < 60 ? fmt(T.minutes, { n: st.minutes })
             : st.minutes === 60 ? T.hour_one : fmt(T.hours, { n: num(st.minutes / 60) });
         $('bk-sum-slot').textContent = slotText();
+        if (st.slot && st.slot.holiday) $('bk-sum-slot').append(el('span', { 'class': 'bk-holiday-note' }, st.slot.holiday));
         $('bk-sum-mode').textContent = st.withCode ? T.confirmed : T.tentative;
     }
     // Adresse vorbelegen – aber nie überschreiben, was der Besucher selbst eingetragen hat
@@ -231,6 +235,8 @@
     function applySettings(d) {
         var hosts = Array.isArray(d.hosts) ? d.hosts.filter(function (h) { return h && h.id && h.name; }) : [];
         st.withCode = hosts.length > 0;
+        // Mit persönlichem Code geht es direkt zu den Terminen, ohne Auswahl Lösungstag oder Erstgespräch
+        document.querySelector('.bk-offers').hidden = $('bk-call').hidden = st.withCode;
         if (!st.withCode) st.code = '';  // ungültiger Code: wie ohne Code, nicht weiter mitschicken
         st.hosts = hosts;
         st.host = st.withCode ? (d.host || hosts[0].id) : null;
@@ -284,6 +290,38 @@
         var h = Math.floor(min / 60), m = min % 60;
         return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
     }
+    // Feiertage (US #348): Text je Tag in der Sprache der Seite – englischer Name aus name_en, sonst der deutsche
+    function groupHolidays(items) {
+        var byDay = {};
+        (Array.isArray(items) ? items : []).forEach(function (h) {
+            var name = h && (h[T.holiday_field] || h.name);
+            if (name && typeof h.date === 'string') byDay[h.date] = { name: name, half: !!h.half };
+        });
+        return byDay;
+    }
+    function holidayOn(day) {
+        var h = ((st.cache && st.cache.holidays) || {})[day];
+        return h ? fmt(h.half ? T.holiday_half : T.holiday, { name: h.name }) : '';
+    }
+    // Alle Feiertage des angezeigten Monats unter dem Kalender – am Handy gibt es keinen Mouseover
+    function renderHolidays() {
+        var box = $('bk-month-holidays');
+        var byDay = (st.cache && st.cache.holidays) || {};
+        var days = Object.keys(byDay).filter(function (d) { return monthOf(d) === st.month; }).sort();
+        box.replaceChildren();
+        box.hidden = !days.length;
+        $('bk-legend-holiday').hidden = !days.length;
+        if (!days.length) return;
+        box.append(el('p', {}, fmt(T.holidays_in, { month: T.months[Number(st.month.slice(5, 7)) - 1] })));
+        var list = el('ul', {});
+        days.forEach(function (d) {
+            var item = el('li', {});
+            item.append(el('span', { 'class': 'bk-cal-holiday', 'aria-hidden': 'true' }),
+                el('span', {}, longDay(d) + ' – ' + (byDay[d].half ? holidayOn(d) : byDay[d].name)));
+            list.append(item);
+        });
+        box.append(list);
+    }
     function groupByDay(slots) {
         var byDay = {};
         (slots || []).forEach(function (s) { (byDay[s.start.slice(0, 10)] = byDay[s.start.slice(0, 10)] || []).push(s); });
@@ -330,6 +368,7 @@
         box.classList.add('bk-loading');
         box.inert = true;
         $('bk-day-slots').replaceChildren();
+        $('bk-month-holidays').hidden = true;  // gehört noch zum vorigen Monat
         status(T.loading);
         if (range.from > range.to) return finishMonth(id, { range: range, wanted: {}, short: {}, shortMinutes: 0 }, search, keepDay);
         var shortMin = shortestMinutes();
@@ -370,7 +409,8 @@
             // Länge passte nicht mehr (z. B. Code inzwischen ungültig, höchstens 45 Minuten): neu laden
             if (st.minutes !== asked) return loadMonth(search, keepDay);
             var short = shortRes && shortRes.status === 200 ? groupByDay(shortRes.data.slots) : {};
-            finishMonth(id, { range: range, wanted: groupByDay(d.slots), short: short, shortMinutes: shortMin }, search, keepDay);
+            finishMonth(id, { range: range, wanted: groupByDay(d.slots), short: short, shortMinutes: shortMin,
+                holidays: groupHolidays(d.holidays) }, search, keepDay);
         }).catch(function () {
             if (id === loadId) monthError(0);
         });
@@ -382,6 +422,7 @@
         box.inert = false;
         box.replaceChildren();  // kein Raster des vorigen Monats unter dem neuen Monatsnamen
         st.cache = null;
+        renderHolidays();
         status('');
         notice($('bk-day-slots'), text || errorText(code), 'error');
     }
@@ -431,19 +472,22 @@
         for (var day = first; day <= monthEnd(month); day = addDays(day, 1)) {
             var state = dayState(day);
             var n = String(Number(day.slice(8)));
+            var holiday = holidayOn(day);
+            var dayText = longDay(day) + (holiday ? ', ' + holiday : '');
             if (state === 'out' || state === 'none') {
                 var cell = el('span', { 'class': 'bk-cal-day bk-is-' + state });
+                if (holiday) markHoliday(cell, holiday);
                 cell.append(el('span', { 'aria-hidden': 'true' }, n));
                 cell.append(el('span', { 'class': 'bk-sr' },
-                    fmt(state === 'none' ? T.day_none : T.day_out, { day: longDay(day) })));
+                    fmt(state === 'none' ? T.day_none : T.day_out, { day: dayText })));
                 box.append(cell);
                 continue;
             }
             counts[state]++;
             var offer = state === 'short' ? shorterOffer(day) : null;
             var label = state === 'free'
-                ? fmt(T.day_free, { day: longDay(day), n: st.minutes })
-                : fmt(T.day_short, { day: longDay(day), n: offer.minutes });
+                ? fmt(T.day_free, { day: dayText, n: st.minutes })
+                : fmt(T.day_short, { day: dayText, n: offer.minutes });
             var b = el('button', {
                 type: 'button', 'class': 'bk-cal-day bk-is-' + state, 'data-day': day,
                 'aria-pressed': String(day === st.day), 'aria-label': label
@@ -452,12 +496,19 @@
             b.append(state === 'free'
                 ? el('span', { 'class': 'bk-cal-dot', 'aria-hidden': 'true' })
                 : el('span', { 'class': 'bk-cal-short', 'aria-hidden': 'true' }, offer.minutes + '′'));
+            if (holiday) markHoliday(b, holiday);
             box.append(b);
         }
         $('bk-legend-short').hidden = !counts.short;
+        renderHolidays();
         status(fmt(counts.free === 1 ? T.days_one : T.days_n, { n: counts.free }) +
             (counts.short ? fmt(T.days_short, { n: counts.short }) : '') + '.');
         renderDay();
+    }
+
+    function markHoliday(cell, text) {
+        cell.title = text;
+        cell.append(el('span', { 'class': 'bk-cal-holiday', 'aria-hidden': 'true' }));
     }
 
     var focusSlot = false;
@@ -467,6 +518,7 @@
         var day = st.day;
         if (!day) return notice(box, T.month_none);
         box.append(el('h3', {}, longDay(day)));
+        if (holidayOn(day)) box.append(el('p', { 'class': 'bk-holiday-hint' }, holidayOn(day)));
         var wanted = st.cache.wanted[day] || [];
         if (wanted.length) {
             var list = el('div', { 'class': 'bk-slot-list' });
@@ -483,7 +535,8 @@
         }
         focusSlot = false;
         var offer = shorterOffer(day);
-        if (!offer) return notice(box, T.day_nothing);
+        // Anhängen statt ersetzen – Überschrift und Feiertag bleiben stehen
+        if (!offer) return box.append(el('p', { 'class': 'bk-notice' }, T.day_nothing));
         var times = offer.starts.slice(0, 4).map(clockText).join(', ');
         var hint = el('div', { 'class': 'bk-shorter' });
         hint.append(el('p', {}, fmt(T.shorter, {
@@ -636,7 +689,8 @@
             }
             var b = e.target.closest('.bk-slot');
             if (!b) return;
-            st.slot = { start: b.getAttribute('data-start'), end: b.getAttribute('data-end') };
+            st.slot = { start: b.getAttribute('data-start'), end: b.getAttribute('data-end'),
+                holiday: holidayOn(b.getAttribute('data-start').slice(0, 10)) };  // hier merken – beim Blättern wechselt der Monat
             root.querySelectorAll('.bk-slot').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
             $('bk-details').hidden = false;
             $('bk-request').hidden = true;
@@ -700,7 +754,7 @@
         st.code = code || '';
         st.loaded = false;
         st.kind = 'teams';
-        st.minutes = 30;
+        st.minutes = CALL_MINUTES;
         st.customMinutes = false;
         $('bk-preview').hidden = !preview;
         post('/config', { code: st.code }).then(function (res) {
@@ -714,10 +768,12 @@
             if (!st.kinds.length || res.data.bookable === false) return showFallback();
             st.loaded = true;
             st.kind = st.kinds.indexOf('teams') >= 0 ? 'teams' : st.kinds[0];
-            st.minutes = st.withCode ? (st.defaults[st.kind] || 30) : 30;
+            st.minutes = st.withCode ? (st.defaults[st.kind] || 30) : CALL_MINUTES;
             renderKinds(); renderHosts(); renderDurations();
             $('bk-fallback').hidden = true;
             root.hidden = false;
+            // Erst jetzt ist die Seite lang genug, um bis zu den freien Zeiten zu springen
+            if (!wasLoaded && location.hash === '#bk-call') $('bk-call').scrollIntoView();
             resetSelection();
         }).catch(function () {
             if (id !== startId) return;
@@ -759,7 +815,12 @@
         if (path === '/config') {
             answer = Object.assign({ default_minutes: defaults, horizon_days: 60, bookable: true }, common);
         } else if (path === '/slots') {
-            answer = Object.assign({ kind: body.kind, minutes: body.minutes, default_minutes: defaults[body.kind] || 30, slots: [] }, common);
+            answer = Object.assign({ kind: body.kind, minutes: body.minutes, default_minutes: defaults[body.kind] || 30, slots: [], holidays: [] }, common);
+            // Beispielfeiertage: jeder 9. Tag, davon jeder zweite halb – wie die API für den ganzen Monat
+            for (var hd = monthStart(monthOf(body.from)); hd <= monthEnd(monthOf(body.to)); hd = addDays(hd, 1)) {
+                var hn = Number(hd.slice(8));
+                if (hn % 9 === 2) answer.holidays.push({ date: hd, name: 'Beispieltag', name_en: 'Sample Day', half: hn % 2 === 1 });
+            }
             if (kinds.indexOf(body.kind) >= 0 && body.minutes <= common.max_minutes) {
                 var windows = body.kind === 'teams' ? [[9, 12], [14, 17]] : [[10, 16]];
                 var earliest = addDays(today(), 1);

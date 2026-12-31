@@ -73,16 +73,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/kontakt"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/loesungen</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen"/>
+    <loc>https://xomox.swiss/loesungstag-anfragen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungstag-anfragen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/request-solution-day"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungstag-anfragen"/>
   </url>
   <url>
-    <loc>https://xomox.swiss/en/solutions</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungen"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solutions"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungen"/>
+    <loc>https://xomox.swiss/en/request-solution-day</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungstag-anfragen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/request-solution-day"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungstag-anfragen"/>
+  </url>
+  <url>
+    <loc>https://xomox.swiss/loesungstag</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungstag"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solution-day"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungstag"/>
+  </url>
+  <url>
+    <loc>https://xomox.swiss/en/solution-day</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xomox.swiss/loesungstag"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomox.swiss/en/solution-day"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomox.swiss/loesungstag"/>
   </url>
   <url>
     <loc>https://xomox.swiss/termin</loc>
